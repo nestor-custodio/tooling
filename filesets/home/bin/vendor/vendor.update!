@@ -139,7 +139,7 @@ source '/home/nestor/bin/std.lib'
 			(n                ) update-tooling --source                                     ;;
 			(q                ) update-tooling                                              ;;
 			(rclone           ) update-tooling --asset='zip'                                ;;
-			(rg               ) update-tooling                                              ;;
+			(rg               ) update-tooling --asset='gnu'                                ;;
 			(ruff             ) update-tooling --asset='gnu'                                ;;
 			(rv               ) update-tooling --asset='gnu'                                ;;
 			(sc               ) update-tooling --file='sc'                                  ;;
