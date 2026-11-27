@@ -13,7 +13,7 @@ source '/home/nestor/bin/std.lib'
 		       $( script-name ) { scp | cp } [-- GCLOUD_OPTIONS] SOURCE TARGET
 
 		       $( script-name ) { ssh | bash | shell | connect } [USER@]INSTANCE_NAME
-		       $( script-name ) { run | exec | do } [USER@]INSTANCE_NAME REMOTE_COMMAND
+		       $( script-name ) { run | exec | do } [USER@]INSTANCE_NAME [--] COMMAND [PARAMS]
 
 
 		       $( script-name ) { up
@@ -193,10 +193,9 @@ source '/home/nestor/bin/std.lib'
 
 		(run|exec|do)
 			[ "$#" -lt 2 ] && user-error 1 'an instance name and remote command are required'
-			[ "$#" -gt 2 ] && user-error 1 'too many parameters'
 
 			instance_name="$1" && shift
-			remote_command="$1" && shift
+			remote_command="$*" && set --
 
 
 			gcloud compute ssh "$instance_name" --command="$remote_command" --zone="$( instance-zone )" -- -q -t
