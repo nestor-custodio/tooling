@@ -62,3 +62,19 @@ roots = [".ruby-version", "Gemfile", "Gemfile.lock"]
 [[language]]
 name = "sql"
 indent = { tab-width = 2, unit = "  " }
+
+
+# SLIM tree-sitter/highlight support via:
+# https://github.com/theoo/tree-sitter-slim
+#
+# See: https://github.com/theoo/tree-sitter-slim#helix
+
+[[language]]
+name = "slim"
+scope = "source.slim"
+file-types = [ "slim" ]
+comment-tokens = [ "/", "/!" ]
+
+[[grammar]]
+name = "slim"
+source = { git = "https://gitlab.com/theoreichel/tree-sitter-slim", rev = "d4ff7e388eb271c04662f2176c08548c9c51078f" }
