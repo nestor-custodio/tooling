@@ -55,6 +55,7 @@ source '/home/nestor/bin/std.lib'
 
 hx_config="${HOME}/.config/helix"
 hx_runtime="${hx_config}/runtime"
+hx_runtime_links="${hx_config}/runtime-links"
 
 
 # Ensure Helix config root exists.
@@ -67,6 +68,8 @@ hx_runtime="${hx_config}/runtime"
 store-as hx_repo < "${HOME}/bin/vendor/hx.repo"
 eget "$hx_repo" --source --file='runtime' --to="$hx_config"
 
-# Make our custom theme visible within the runtime.
+# Create symlinks for custom runtime files/dirs.
 #
-ln -sT "${hx_config}/custom-theme.toml" "${hx_runtime}/themes/custom.toml"
+ls -1 --literal "$hx_runtime_links" | while read -r link_target; do
+	ln -sT "${hx_runtime_links}/${link_target}" "${hx_runtime}/${link_target//:/\/}"
+done
