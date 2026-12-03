@@ -4,7 +4,7 @@
 
 # Follow `source`.
 #
-check-sourced=true
+source-path=SCRIPTDIR
 external-sources=true
 
 # Disable problem rules.
