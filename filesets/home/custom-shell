@@ -217,7 +217,7 @@ function peek { tee /dev/tty ;}
 
     # All `croc` output is on STDERR (🤦) and we want custom instruction text, so `awk` to the rescue.
     #
-    CROC_SECRET="$passphrase" croc send "$@" 2> >( awk "NR==1; NR==2 { print \"Receive on target system via 'receive ${passphrase}'.\" }; NR >= 9" )
+    CROC_SECRET="$passphrase" croc send "$@" 2> >( awk "NR==1 { print \"Receive on target system via 'receive ${passphrase}'.\" }; NR >= 9" )
   }
 
   function receive {
