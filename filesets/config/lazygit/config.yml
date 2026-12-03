@@ -207,7 +207,7 @@ os:
   edit: ''
   editAtLine: ''
   editAtLineAndWait: ''
-  editInTerminal: false
+  editInTerminal: true
   openDirInEditor: ''
   editPreset: 'helix'
   open: ''
