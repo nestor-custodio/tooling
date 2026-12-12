@@ -510,10 +510,23 @@ function peek { tee /dev/tty ;}
       fi
     fi
 
-    OPENAI_BASE_URL='https://generativelanguage.googleapis.com/v1beta/openai' \
-    OPENAI_API_KEY="$( creds gemini/api-key )"                                \
-    OPENAI_MODEL='gemini-3.1-flash-lite'                                      \
-    "$( real wut )" "$@"
+    # Allow for '--help'.
+    #
+    printf '%s\n' -- "$@" | grep -x --quiet -- '--help' && "$( real wut )" --help && return 0
+
+    # Append a '--query' if needed.
+    #
+    if [ -n "$*" ] && ! printf '%s\n' -- "$@" | grep -x --quiet -- '--debug|--query'; then
+      OPENAI_BASE_URL='https://generativelanguage.googleapis.com/v1beta/openai' \
+      OPENAI_API_KEY="$( creds gemini/api-key )"                                \
+      OPENAI_MODEL='gemini-3.1-flash-lite'                                      \
+      "$( real wut )" --query="$*"
+    else
+      OPENAI_BASE_URL='https://generativelanguage.googleapis.com/v1beta/openai' \
+      OPENAI_API_KEY="$( creds gemini/api-key )"                                \
+      OPENAI_MODEL='gemini-3.1-flash-lite'                                      \
+      "$( real wut )" "$@"
+    fi
   }
   function wut? { wut "$@" ;}
 
