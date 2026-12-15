@@ -20,7 +20,6 @@ gui:
   skipRewordInEditorWarning: true
   skipSwitchWorktreeOnCheckoutWarning: false
 
-  sidePanelWidth: 0.3333
   expandFocusedSidePanel: true
   expandedSidePanelWeight: 2
   shrinkSidePanelsToContent: true
@@ -41,6 +40,7 @@ gui:
   language: 'auto'
   timeFormat: '2006-01-02'
   shortTimeFormat: '15:04'
+  colorScheme: 'auto'
 
   theme:
     activeBorderColor:
@@ -53,6 +53,8 @@ gui:
       - 'bold'
     optionsTextColor:
       - 'cyan'
+    selectedLineFgColor:
+      - 'bold'
     selectedLineBgColor:
       - 'blue'
     inactiveViewSelectedLineBgColor:
@@ -79,6 +81,8 @@ gui:
       '\bnlc\b': 'yellow'
       '\b(bug|fix|bugfix|hotfix)\b': 'red'
       '.': 'white'
+  darkTheme: {}
+  lightTheme: {}
 
   commitLength:
     show: true
@@ -96,6 +100,7 @@ gui:
   showIcons: true
   nerdFontsVersion: '3'
   showFileIcons: true
+  commitGraphStyle: 'auto'
   commitAuthorShortLength: 2
   commitAuthorLongLength: 17
   commitHashLength: 8
@@ -154,7 +159,9 @@ git:
     - 'main'
     - 'master'
 
-  skipHookPrefix: 'WIP'
+  skipHookPrefixes:
+    - 'WIP'
+
   autoFetch: true
   autoRefresh: true
   autoDetectExternalChanges: true
@@ -189,7 +196,7 @@ worktree:
 
 update:
   method: 'never'
-  days: 14
+  days: 0
 
 
 refresher:
@@ -287,6 +294,9 @@ keybinding:
       - '4'
       - '5'
     focusMainView: 'm'
+    jumpToFile: []
+    jumpBack: []
+    jumpForward: []
     nextMatch: 'n'
     prevMatch: 'N'
     startSearch: '/'
@@ -334,7 +344,8 @@ keybinding:
     increaseRenameSimilarityThreshold: []
     decreaseRenameSimilarityThreshold: []
     openDiffTool: []
-    editConfig: []
+    editConfig:  []
+    showCommitMessage: []
 
   status:
     checkForUpdate: []
