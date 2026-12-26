@@ -93,6 +93,7 @@ gui:
   fileTreeSortOrder: 'foldersFirst'
   fileTreeSortCaseSensitive: true
   showNumstatInFilesView: false
+  separateStagedAndUnstagedFiles: true
   showRandomTip: false
   showCommandLog: false
   showBottomLine: false
@@ -143,7 +144,7 @@ git:
   diffRenderers:
     - name: 'delta'
       type: 'stdinFilter'
-      command: "delta --true-color='never' --dark --line-numbers --line-numbers-left-format='{nm:^4}:' --hunk-header-style='syntax' --paging='never'"
+      command: "delta --true-color='never' --dark --line-numbers --line-numbers-left-format='{nm:^4}:' --hunk-header-style='syntax' --paging='never' --side-by-side='hunk,200'"
       colorArg: 'always'
   commit:
     signOff: false
@@ -168,8 +169,12 @@ git:
   autoForwardBranches: 'onlyMainBranches'
   fetchAll: false
   autoStageResolvedConflicts: true
-  branchLogCmd: 'git log --color=always --decorate --graph {{branchName}} --'
-  allBranchesLogCmds: ['git log --color=always --decorate --graph --all --oneline --']
+  branchLogs:
+    - customLogCommand: 'git log --color=always --decorate --graph {{branchName}} --'
+    - {}
+  allBranchesLogs:
+    - customLogCommand: 'git log --color=always --decorate --graph --all --oneline --'
+    - {}
   ignoreWhitespaceInDiffView: false
   diffContextSize: 3
   renameSimilarityThreshold: 50
@@ -249,39 +254,27 @@ promptToReturnFromSubprocess: false
 #
 # Keybindings may also be defined as an array of the above, including an empty array in lieu of `<disabled>`.
 #
+# NOTE: Some items under the 'universal' block are defined as arrays despite containing a single entry.
+#       This is to prevent lazygit from editing the config file and forcing the old "alt"/"alt1"/"alt2"
+#       keybinds into their corresponding base-named binding (starting with v0.69.0).
+#
 #
 keybinding:
 
   universal:
-    quit-alt1: []            # Droppable once https://github.com/jesseduffield/lazygit/issues/5763
-    prevItem-alt: []         # is resolved.
-    nextItem-alt: []         #
-    gotoTop-alt: []          #
-    gotoBottom-alt: []       #
-    prevBlock-alt: []        #
-    nextBlock-alt: []        #
-    prevBlock-alt2: []       #
-    nextBlock-alt2: []       #
-    confirmInEditor-alt: []  #
-    scrollUpMain-alt1: []    #
-    scrollDownMain-alt1: []  #
-    scrollUpMain-alt2: []    #
-    scrollDownMain-alt2: []  #
-    diffingMenu-alt: []      #
-
-    quit: 'q'
+    quit: ['q']
     suspendApp: '<ctrl+z>'
     return: '<esc>'
     quitWithoutChangingDirectory: []
     togglePanel: '<tab>'
-    prevItem: 'i'
-    nextItem: 'k'
+    prevItem: ['i']
+    nextItem: ['k']
     prevPage: 'I'
     nextPage: 'K'
     scrollLeft: 'j'
     scrollRight: 'l'
-    gotoTop: '['
-    gotoBottom: ']'
+    gotoTop: ['[']
+    gotoBottom: [']']
     toggleRangeSelect: ';'
     rangeSelectDown: []
     rangeSelectUp: []
@@ -316,8 +309,8 @@ keybinding:
     newWorktree: 'N'
     edit: 'e'
     openFile: []
-    scrollUpMain: '<up>'
-    scrollDownMain: '<down>'
+    scrollUpMain: ['<up>']
+    scrollDownMain: ['<down>']
     executeShellCommand: []
     createRebaseOptionsMenu: '!'
     pushFiles: 'P'
@@ -341,10 +334,11 @@ keybinding:
     toggleWhitespaceInDiffView: 'w'
     increaseContextInDiffView: '}'
     decreaseContextInDiffView: '{'
+    toggleWholeFileInDiffView: '|'
     increaseRenameSimilarityThreshold: []
     decreaseRenameSimilarityThreshold: []
     openDiffTool: []
-    editConfig:  []
+    editConfig: []
     showCommitMessage: []
 
   status:
@@ -394,6 +388,7 @@ keybinding:
     fetchRemote: 'f'
     addForkRemote: []
     sortOrder: []
+    toggleShowInGraph: []
 
   commits:
     squashDown: 's'
@@ -442,6 +437,8 @@ keybinding:
     toggleSelectHunk: 'g'
     pickBothHunks: 'b'
     editSelectHunk: 'e'
+    showOriginOfLine: []
+    findMatchingDiffLine: []
 
   submodules:
     init: []
