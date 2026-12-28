@@ -33,6 +33,13 @@
     - Contains the scripts to run when generating the `custom` "[status](#status)".
   </dd>
 
+- <dt>
+    <a name="tmux">tmux</a>
+  </dt>
+  <dd>
+    - Contains links to the TMUX-specific files we actually care about, for convenience.
+  </dd>
+
 - <dt class="screen">
     <a name="screenrc">.screenrc</a>
   </dt>
