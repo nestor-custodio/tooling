@@ -105,7 +105,7 @@ set -g window-status-current-format "#[fg=white,bold,bg=brightblack]${WINDOW_FOR
 #     $COMMAND
 #   }
 #
-PANE_FORMAT="#{?pane_marked,🎯 ,}#{?pane_title,#{${CLEAN_TO_COMMAND}:pane_title},${COMMAND}}"
+PANE_FORMAT="#{?pane_marked,🎯 ,}#{?pane_title,#{${CLEAN_TO_COMMAND}:pane_title},${COMMAND}}  (#{pane_width} × #{pane_height})"
 
 set -g pane-border-status top
 set -g pane-border-format "#[fg=white,bold] ${PANE_FORMAT} #[default]"
