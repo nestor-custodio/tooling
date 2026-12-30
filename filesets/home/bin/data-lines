@@ -65,4 +65,4 @@ source '/home/nestor/bin/std.lib'
 # ---
 
 
-tr -d '[:blank:]' < "${filename:-/dev/stdin}" | grep -Pc '.'
+grep -Pc '[[:graph:]]' < "${filename:-/dev/stdin}"

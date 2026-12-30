@@ -61,4 +61,4 @@ source '/home/nestor/bin/std.lib'
 'has?' '.' <<< "$hostname" || hostname="${hostname}.$( hostname --domain )"
 
 
-dig +short -4 "$hostname" A | grep -P '^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$' | shuf --head-count=1
+dig +short -4 "$hostname" A | shuf --head-count=1
