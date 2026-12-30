@@ -525,6 +525,16 @@ function peek { tee /dev/tty ;}
   }
   function wut? { wut "$@" ;}
 
+  # `wut`/`wut?` makes sense when you're asking about an error message,
+  # but the underlying `wut-cli` tooling can also be used to ask questions
+  # about non-error output. A `now` alias can make that feel more natural.
+  #
+  # e.g.:
+  #   command-that-generates-json param_1 param_2
+  #   now how can i pull ... out of the above using jq?
+  #
+  function now { wut "$@" ;}
+
 
 # ---
 
