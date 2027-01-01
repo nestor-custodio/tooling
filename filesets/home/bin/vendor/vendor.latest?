@@ -126,7 +126,6 @@ case "$tool_name" in
 	(eget             )               ;&
 	(eza              )               ;&
 	(fd               )               ;&
-	(geol             )               ;&
 	(gh               )               ;&
 	(gping            )               ;&
 	(heroku           )               ;&

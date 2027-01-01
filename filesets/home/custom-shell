@@ -364,11 +364,6 @@ function peek { tee /dev/tty ;}
   export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 
-  # geol
-
-  function eol { geol product extended --log-level='warn' "$@" 2> /dev/null ;}
-
-
   # git / lazygit
 
   function g { lazygit "$@" ;}
